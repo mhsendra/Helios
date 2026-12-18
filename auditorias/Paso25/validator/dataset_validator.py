@@ -73,7 +73,7 @@ def validate_dataset(root,schema_dir=None,compare_masks=True):
     declared=manifest.get("scene_files",[])
     if isinstance(declared,list) and actual!=sorted(declared):errors.append(_diag("semantic","manifest_scene_files_mismatch","Manifest scene_files differs from annotation files",file=str(manifest_path),actual=actual,declared=declared))
     if manifest.get("synthetic") is not True:errors.append(_diag("semantic","dataset_not_synthetic","Paso 23 validation target must remain synthetic",file=str(manifest_path)))
-    seen_case_ids=set();seen_annotation_paths=set();seen_image_paths=set()
+    seen_case_ids=set();seen_annotation_paths=set();seen_image_paths={}
     for case in manifest.get("cases",[]) if isinstance(manifest.get("cases"),list) else []:
      if not isinstance(case,dict):continue
      scene_id=case.get("scene_id");source_id=case.get("source_id")
@@ -97,8 +97,11 @@ def validate_dataset(root,schema_dir=None,compare_masks=True):
       errors.append(_diag("integrity","manifest_image_path_invalid","image_file must be an existing safe relative path under sources/",file=str(manifest_path),scene_id=scene_id,path=image_name))
      else:
       rel=image_path.relative_to(root.resolve()).as_posix()
-      if rel in seen_image_paths:errors.append(_diag("integrity","manifest_image_path_duplicate","Multiple cases reference the same source image",file=str(manifest_path),path=rel))
-      seen_image_paths.add(rel)
+      prior_source_id=seen_image_paths.get(rel)
+      if prior_source_id is not None and prior_source_id!=source_id:
+       errors.append(_diag("integrity","manifest_image_path_duplicate","One image path is assigned to different source IDs",file=str(manifest_path),path=rel,first_source_id=prior_source_id,source_id=source_id))
+      else:
+       seen_image_paths[rel]=source_id
       source_record=source_records.get(source_id)
       if source_record is None:
        errors.append(_diag("semantic","manifest_source_missing","Manifest case source_id does not resolve",file=str(manifest_path),scene_id=scene_id,source_id=source_id))
