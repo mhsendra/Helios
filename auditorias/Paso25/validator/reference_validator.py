@@ -51,11 +51,17 @@ def validate_references(scene, source_ids=None):
         ))
         known_sources = set()
     else:
-        try:
-            known_sources = set(source_ids)
-        except TypeError:
+        if isinstance(source_ids, (str, bytes, dict)):
             known_sources = set()
-            errors.append(diag("source_catalog_invalid", "source_ids must be an iterable of source IDs"))
+            errors.append(diag("source_catalog_invalid", "source_ids must be a collection of source ID strings"))
+        else:
+            try:
+                known_sources = set(source_ids)
+                if any(not isinstance(source_id, str) or not source_id for source_id in known_sources):
+                    errors.append(diag("source_catalog_invalid", "source_ids may contain only non-empty strings"))
+            except TypeError:
+                known_sources = set()
+                errors.append(diag("source_catalog_invalid", "source_ids must be an iterable of source IDs"))
 
     scene_source = scene.get("source_id")
     if not isinstance(scene_source, str) or scene_source not in known_sources:
