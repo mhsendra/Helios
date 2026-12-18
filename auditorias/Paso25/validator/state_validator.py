@@ -29,7 +29,7 @@ def parse_event_timestamp(value):
     try:
         normalized = value[:-1] + "+00:00" if value.endswith(("Z", "z")) else value
         parsed = datetime.fromisoformat(normalized)
-        if parsed.tzinfo is None or parsed.utcoffset() is None:
+        if parsed.tzinfo is None or parsed.utcoffset() is None or parsed.utcoffset().total_seconds() != 0:
             return None
         return parsed.astimezone(timezone.utc)
     except (TypeError, ValueError, OverflowError):
