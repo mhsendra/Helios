@@ -1,0 +1,6 @@
+jsonschema==4.26.0
+referencing==0.37.0
+shapely==2.2.0
+Pillow==12.1.0
+numpy==2.3.5
+pytest==9.2.0
