@@ -13,7 +13,7 @@ def test_adjudication_and_rejection_require_audit_evidence():
  assert any(x["code"]=="rejection_reason_missing" for x in validate_transition("DRAFT","REJECTED",event(reason="")))
  assert any(x["code"]=="state_transition_invalid" for x in validate_transition("DRAFT","ADJUDICATED",event()))
 def test_version_history_detects_missing_duplicate_and_cycles():
- assert not validate_version_chain([{"new_version_id":"v1","previous_version_id":None,"entity_id":"x"},{"new_version_id":"v2","previous_version_id":"v1","entity_id":"x"}])
+ assert not validate_version_chain([{"new_version_id":"v1","previous_version_id":None,"entity_id":"x","timestamp_utc":"2026-01-01T10:00:00Z"},{"new_version_id":"v2","previous_version_id":"v1","entity_id":"x","timestamp_utc":"2026-01-01T11:00:00Z"}])
  assert any(x["code"]=="version_missing" for x in validate_version_chain([{"new_version_id":"v2","previous_version_id":"missing"}]))
  assert any(x["code"]=="version_duplicate" for x in validate_version_chain([{"new_version_id":"v1"},{"new_version_id":"v1"}]))
  assert any(x["code"]=="version_cycle" for x in validate_version_chain([{"new_version_id":"v1","previous_version_id":"v2"},{"new_version_id":"v2","previous_version_id":"v1"}]))
