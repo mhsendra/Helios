@@ -169,3 +169,34 @@ def test_direct_reference_api_accepts_a_resolving_source_catalog():
 def test_original_synthetic_dataset_remains_valid_without_mask_comparison():
     result = validate_dataset(P23 / "synthetic_dataset", schema_dir=P23 / "schemas", compare_masks=False)
     assert result["status"] == "PASS", result["errors"][:20]
+
+
+def test_timestamp_without_timezone_is_rejected():
+    event = _event("naive", "v1", None, "2026-01-01T10:00:00", "DRAFT", "PROVISIONAL")
+    assert "event_timestamp_invalid" in _codes(validate_version_chain([event]))
+
+
+def test_draft_state_cannot_disagree_with_existing_event_history():
+    scene = _scene()
+    scene["roofs"][0]["annotation_status"] = "DRAFT"
+    scene["roofs"][0]["review_status"] = {"status": "not_reviewed"}
+    errors = validate_references(scene, {"src-1"})
+    assert "state_history_inconsistent" in _codes(errors)
+
+
+def test_adjudication_versions_from_another_entity_are_rejected():
+    scene = _scene()
+    foreign = _event("foreign-event", "foreign-v1", None, "2026-01-01T09:00:00Z", "DRAFT", "PROVISIONAL")
+    foreign["entity_id"] = "another-roof"
+    adjudication = _event(
+        "event-3", "v3", "v2", "2026-01-01T12:00:00Z", "REVIEWED", "ADJUDICATED",
+        conflict_id="conflict-1",
+        compared_version_ids=["v1", "foreign-v1"],
+        adjudicator_id="adjudicator",
+    )
+    scene["events"].extend([foreign, adjudication])
+    scene["roofs"][0]["annotation_status"] = "ADJUDICATED"
+    scene["roofs"][0]["review_status"] = {"status": "adjudicated"}
+    scene["roofs"][0]["annotation_event_ids"].append("event-3")
+    errors = validate_references(scene, {"src-1"})
+    assert "adjudication_version_mismatch" in _codes(errors)
