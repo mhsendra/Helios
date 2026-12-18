@@ -158,6 +158,17 @@ def validate_references(scene, source_ids=None):
                     event_id=event.get("event_id"),
                     version_id=version,
                 ))
+            elif version == event.get("new_version_id") or (
+                parse_event_timestamp(prior.get("timestamp_utc")) is not None
+                and parse_event_timestamp(event.get("timestamp_utc")) is not None
+                and parse_event_timestamp(prior.get("timestamp_utc")) >= parse_event_timestamp(event.get("timestamp_utc"))
+            ):
+                errors.append(diag(
+                    "adjudication_version_not_prior",
+                    "Compared versions must predate the adjudication event",
+                    event_id=event.get("event_id"),
+                    version_id=version,
+                ))
 
     scene_id = scene.get("scene_id")
     scene_entities = {scene_id: scene} if isinstance(scene_id, str) else {}
@@ -204,7 +215,7 @@ def validate_references(scene, source_ids=None):
             and event.get("entity_id") == roof.get("roof_id")
             and event.get("to_status") is not None
         ]
-        if matching and status != "DRAFT":
+        if matching:
             timed = [(parse_event_timestamp(event.get("timestamp_utc")), event) for event in matching]
             valid_timed = [(stamp, event) for stamp, event in timed if stamp is not None]
             if valid_timed:
