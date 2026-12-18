@@ -19,8 +19,8 @@ def _safe_file(root,name):
  if not isinstance(name,str) or not name or Path(name).is_absolute() or Path(name).name!=name or "/" in name or "\\" in name:return None
  return root/name
 def _safe_manifest_file(root,name,expected_dir,expected_suffix):
- if not isinstance(name,str) or not name or "\\" in name or "\\x00" in name:return None
- if name.startswith("/") or "\\\\" in name:return None
+ if not isinstance(name,str) or not name or "\\" in name or "\x00" in name:return None
+ if name.startswith("/"):return None
  rel=PurePosixPath(name)
  if rel.is_absolute() or any(part in ("", ".", "..") for part in rel.parts):return None
  if not rel.parts or rel.parts[0]!=expected_dir or rel.suffix.lower()!=expected_suffix:return None
