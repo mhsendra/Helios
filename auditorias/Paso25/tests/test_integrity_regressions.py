@@ -29,6 +29,7 @@ def _event(event_id, version, previous, stamp, old, new, **extra):
         "from_status": old,
         "to_status": new,
         "author_id": "author",
+        "reviewer_id": "reviewer" if new == "REVIEWED" else None,
         **extra,
     }
 
