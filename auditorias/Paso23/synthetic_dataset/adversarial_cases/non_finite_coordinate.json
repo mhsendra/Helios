@@ -1,0 +1,41 @@
+{
+  "case_id": "non_finite_coordinate",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "coordinate_invalid"
+  ],
+  "expected_warnings": [],
+  "description": "JSON representation uses a string token rather than a numeric coordinate; direct NaN/Inf are also tested.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          "NaN"
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

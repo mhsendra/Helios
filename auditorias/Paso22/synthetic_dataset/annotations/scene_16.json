@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_16",
+  "source_id": "src_16",
+  "scene_status": "UNUSABLE_IMAGE",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [],
+  "roofs": [],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "unusable",
+  "expected_validation": "valid"
+}

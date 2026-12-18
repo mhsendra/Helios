@@ -1,0 +1,67 @@
+{
+  "case_id": "overlapping_multipolygon",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "geometry_invalid_topology"
+  ],
+  "expected_warnings": [],
+  "description": "MultiPolygon components overlap in area.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            0,
+            8
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            5,
+            5
+          ],
+          [
+            12,
+            5
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            5,
+            12
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

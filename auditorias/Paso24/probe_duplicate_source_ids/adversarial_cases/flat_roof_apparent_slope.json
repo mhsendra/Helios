@@ -1,0 +1,130 @@
+{
+  "case_id": "flat_roof_apparent_slope",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "flat_roof_has_slope_facet"
+  ],
+  "expected_warnings": [],
+  "description": "A flat roof is incorrectly split into an apparent sloping facet.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "flat_no_facets",
+    "source_id": "src_fixture",
+    "scene_status": "TARGET_PRESENT",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [
+      {
+        "schema_version": "1.0.0",
+        "building_id": "b1",
+        "building_type": "synthetic",
+        "source_ids": [
+          "src_fixture"
+        ],
+        "geographic_group_id": null,
+        "footprint_reference": null,
+        "verification_status": "synthetic"
+      }
+    ],
+    "roofs": [
+      {
+        "schema_version": "1.0.0",
+        "roof_id": "r1",
+        "building_ids": [
+          "b1"
+        ],
+        "source_id": "src_fixture",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "roof_type": "flat_roof",
+        "visibility": "visible",
+        "confidence": 0.9,
+        "annotation_status": "DRAFT",
+        "review_status": {
+          "status": "not_reviewed"
+        },
+        "annotation_event_ids": [],
+        "boundaries": []
+      }
+    ],
+    "facets": [
+      {
+        "schema_version": "1.0.0",
+        "facet_id": "f1",
+        "roof_id": "r1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "visual_class": "apparent_slope",
+        "boundary_ids": [],
+        "confidence": 0.9,
+        "visibility": "visible",
+        "review_status": {
+          "status": "not_reviewed"
+        }
+      }
+    ],
+    "elements": [],
+    "uncertainties": [],
+    "events": [],
+    "case_description": "flat_no_facets",
+    "expected_validation": "valid"
+  }
+}

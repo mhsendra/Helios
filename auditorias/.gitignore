@@ -1,0 +1,15 @@
+# Exclusiones locales de auditorias: residuos de ejecucion
+**/.pytest_cache/
+**/__pycache__/
+**/.venv/
+**/.git/
+**/node_modules/
+
+# Archivos compilados y binarios
+*.pyc
+*.pyo
+*.pyd
+*.dll
+*.exe
+*.so
+*.whl

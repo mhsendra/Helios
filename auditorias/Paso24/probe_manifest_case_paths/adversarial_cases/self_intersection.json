@@ -1,0 +1,41 @@
+{
+  "case_id": "self_intersection",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "geometry_invalid_topology"
+  ],
+  "expected_warnings": [],
+  "description": "Bow-tie exterior ring.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

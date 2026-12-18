@@ -1,0 +1,24 @@
+{
+    "checked_utc":  "2026-12-17T15:12:02+00:00",
+    "step22_manifest_entries_checked":  124,
+    "step22_manifest_mismatches":  [
+
+                                   ],
+    "step22_manifest_missing_files":  [
+
+                                      ],
+    "step22_manifest_verified":  true,
+    "repo":  {
+                 "branch":  "feature/roof-mapping",
+                 "head":  "e92d868de13c64185f6458347260f7753571d51e",
+                 "expected_head":  "e92d868de13c64185f6458347260f7753571d51e",
+                 "staged_paths_count":  0,
+                 "unstaged_paths_count":  0,
+                 "tracked_changes_count":  0,
+                 "untracked_count":  406,
+                 "git_errors_count":  0,
+                 "commands_returned_success":  true
+             },
+    "repo_tracked_unchanged":  true,
+    "privacy_note":  "Local paths and untracked path inventory omitted from this public copy."
+}

@@ -1,0 +1,90 @@
+{
+  "case_id": "missing_image_reference",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "source_reference_missing"
+  ],
+  "expected_warnings": [],
+  "description": "Scene refers to an image not present in the source catalog.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "missing_image_reference",
+    "source_id": "missing_source",
+    "scene_status": "TARGET_PRESENT",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [
+      {
+        "schema_version": "1.0.0",
+        "building_id": "b1",
+        "building_type": "synthetic",
+        "source_ids": [
+          "missing_source"
+        ],
+        "geographic_group_id": null,
+        "footprint_reference": null,
+        "verification_status": "synthetic"
+      }
+    ],
+    "roofs": [
+      {
+        "schema_version": "1.0.0",
+        "roof_id": "r1",
+        "building_ids": [
+          "b1"
+        ],
+        "source_id": "missing_source",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "roof_type": "pitched_roof",
+        "visibility": "visible",
+        "confidence": 0.9,
+        "annotation_status": "DRAFT",
+        "review_status": {
+          "status": "not_reviewed"
+        },
+        "annotation_event_ids": [],
+        "boundaries": []
+      }
+    ],
+    "facets": [],
+    "elements": [],
+    "uncertainties": [],
+    "events": [],
+    "case_description": "missing_image_reference",
+    "expected_validation": "valid"
+  }
+}

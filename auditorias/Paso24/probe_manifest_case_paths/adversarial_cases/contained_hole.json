@@ -1,0 +1,61 @@
+{
+  "case_id": "contained_hole",
+  "expected_validation": "valid",
+  "expected_codes": [],
+  "expected_warnings": [],
+  "description": "Valid courtyard hole.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          0
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          0,
+          12
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          3,
+          8
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

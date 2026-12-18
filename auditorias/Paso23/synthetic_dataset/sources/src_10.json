@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "source_id": "src_10",
+  "file_name": "src_10.png",
+  "sha256": "efc8b795818407a06121da758ce7aa7d4f91c4961656a812edc9ca057958f9a7",
+  "width": 128,
+  "height": 96,
+  "coordinate_space": "pixel_edge_xy_v1",
+  "acquisition_date": null,
+  "source_provider": "Helios synthetic",
+  "license_status": "synthetic",
+  "georeferencing_status": "not_georeferenced",
+  "annotation_protocol_version": "1.0.0",
+  "metadata": {
+    "crs_horizontal": null,
+    "vertical_reference": null,
+    "image_to_ground": null
+  }
+}

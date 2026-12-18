@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/source_image.schema.json",
+  "title": "SourceImage",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "source_id",
+    "file_name",
+    "sha256",
+    "width",
+    "height",
+    "coordinate_space",
+    "acquisition_date",
+    "source_provider",
+    "license_status",
+    "georeferencing_status",
+    "annotation_protocol_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "file_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "coordinate_space": {
+      "type": "string",
+      "const": "pixel_edge_xy_v1"
+    },
+    "acquisition_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "source_provider": {
+      "type": "string",
+      "minLength": 1
+    },
+    "license_status": {
+      "enum": [
+        "synthetic",
+        "known",
+        "unknown",
+        "restricted"
+      ]
+    },
+    "georeferencing_status": {
+      "enum": [
+        "not_georeferenced",
+        "georeferenced",
+        "unknown"
+      ]
+    },
+    "annotation_protocol_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

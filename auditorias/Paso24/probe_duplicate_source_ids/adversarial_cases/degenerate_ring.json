@@ -1,0 +1,37 @@
+{
+  "case_id": "degenerate_ring",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "ring_degenerate"
+  ],
+  "expected_warnings": [],
+  "description": "Ring has fewer than three distinct vertices.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

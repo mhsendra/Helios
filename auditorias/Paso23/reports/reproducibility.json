@@ -1,0 +1,66 @@
+{
+  "schema_validation_identical": true,
+  "schema_validation": {
+    "schema_count": 10,
+    "errors": []
+  },
+  "dataset_validation_identical": true,
+  "dataset_validation": {
+    "status": "PASS",
+    "summary": {
+      "scenes": 20,
+      "sources": 20,
+      "buildings": 21,
+      "roofs": 20,
+      "facets": 0,
+      "elements": 3,
+      "uncertainties": 2,
+      "events": 20
+    },
+    "schema_definition_errors": [],
+    "document_schema_errors": [],
+    "schema_errors": [],
+    "semantic_errors": [],
+    "geometry_errors": [],
+    "integrity_errors": [],
+    "errors": [],
+    "warnings": []
+  },
+  "rasterization_deterministic": true,
+  "distinct_roof_masks": 20,
+  "mask_sha256": {
+    "scene_01_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_02_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_03_r1": "d2e4fd4a5273972b9e4205c3042b19727cfa0d423e83d47b58bc08b3926de78b",
+    "scene_03_r2": "f834242c098b14a28d7508d1d8c12dfe47796336752bcb6fc99df73c6e10f203",
+    "scene_04_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_05_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_06_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_07_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_08_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_09_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_10_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_11_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_12_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_13_r1": "c36fe6b06de5c227b69454db2464056d2847d24345401144553e0d3e60627b26",
+    "scene_17_r1": "d2e4fd4a5273972b9e4205c3042b19727cfa0d423e83d47b58bc08b3926de78b",
+    "scene_17_r2": "f834242c098b14a28d7508d1d8c12dfe47796336752bcb6fc99df73c6e10f203",
+    "scene_18_r1": "49e65e687744ecb66252dd5b7a4033a996ff444241307976a7e1d8d38f84bfaf",
+    "scene_19_r1": "28abbd3a112771a462479382712721c286d1e34bd92bdd4ccb9e5b8c6305a0c9",
+    "scene_20_r1": "d2e4fd4a5273972b9e4205c3042b19727cfa0d423e83d47b58bc08b3926de78b",
+    "scene_20_r2": "49e796941d14b1698406865075ef2f3bdd4e99e4fc7a227e1492744a421596a5"
+  },
+  "stored_masks_match_vectors": true,
+  "inputs_unchanged_during_audit": true,
+  "input_file_count": 157,
+  "versions": {
+    "python": "3.14.6",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "shapely": "2.2.0",
+    "geos": "3.14.1",
+    "pillow": "12.1.0",
+    "numpy": "2.3.5",
+    "pytest": "9.2.0"
+  }
+}

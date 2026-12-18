@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/roof_element.schema.json",
+  "title": "RoofElement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "element_id",
+    "roof_id",
+    "source_id",
+    "geometry",
+    "element_class",
+    "confidence",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "element_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "roof_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "source_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "geometry": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/geometry"
+    },
+    "element_class": {
+      "enum": [
+        "chimney",
+        "skylight",
+        "dormer",
+        "hvac",
+        "antenna",
+        "solar_panel",
+        "other_obstacle",
+        "unknown_element"
+      ]
+    },
+    "confidence": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/confidence"
+    },
+    "review_status": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/review_status"
+    }
+  }
+}

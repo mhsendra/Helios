@@ -1,0 +1,31 @@
+{
+  "case_id": "negative_scene_valid",
+  "expected_validation": "valid",
+  "expected_codes": [],
+  "expected_warnings": [],
+  "description": "Inspected scene with no buildings or target roof.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "negative_scene_valid",
+    "source_id": "src_fixture",
+    "scene_status": "NO_TARGET_VISIBLE",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [],
+    "roofs": [],
+    "facets": [],
+    "elements": [],
+    "uncertainties": [],
+    "events": [],
+    "case_description": "negative_scene_valid",
+    "expected_validation": "valid"
+  }
+}

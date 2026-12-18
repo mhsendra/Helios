@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/roof_region.schema.json",
+  "title": "RoofRegion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "roof_id",
+    "building_ids",
+    "source_id",
+    "geometry",
+    "roof_type",
+    "visibility",
+    "confidence",
+    "annotation_status",
+    "review_status",
+    "annotation_event_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "roof_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "building_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "source_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "geometry": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/geometry"
+    },
+    "roof_type": {
+      "enum": [
+        "pitched_roof",
+        "flat_roof",
+        "mixed_roof",
+        "unknown_roof"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "visible",
+        "partially_occluded",
+        "not_visible",
+        "uncertain"
+      ]
+    },
+    "confidence": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/confidence"
+    },
+    "annotation_status": {
+      "enum": [
+        "DRAFT",
+        "PROVISIONAL",
+        "REVIEWED",
+        "ADJUDICATED",
+        "INCOMPLETE",
+        "REJECTED"
+      ]
+    },
+    "review_status": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/review_status"
+    },
+    "annotation_event_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+      },
+      "minItems": 0
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/boundary"
+      },
+      "minItems": 0
+    },
+    "metadata": {
+      "type": "object"
+    }
+  }
+}

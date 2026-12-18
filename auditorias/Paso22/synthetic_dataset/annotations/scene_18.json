@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_18",
+  "source_id": "src_18",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_18"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_18",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                10,
+                20
+              ],
+              [
+                50,
+                20
+              ],
+              [
+                50,
+                70
+              ],
+              [
+                10,
+                70
+              ],
+              [
+                10,
+                20
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                75,
+                20
+              ],
+              [
+                118,
+                20
+              ],
+              [
+                118,
+                70
+              ],
+              [
+                75,
+                70
+              ],
+              [
+                75,
+                20
+              ]
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "multipolygon",
+  "expected_validation": "valid"
+}

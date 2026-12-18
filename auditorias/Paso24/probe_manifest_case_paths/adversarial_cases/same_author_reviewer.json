@@ -1,0 +1,124 @@
+{
+  "case_id": "same_author_reviewer",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "reviewer_invalid"
+  ],
+  "expected_warnings": [],
+  "description": "Author and reviewer are the same person.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "same_reviewer",
+    "source_id": "src_fixture",
+    "scene_status": "TARGET_PRESENT",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [
+      {
+        "schema_version": "1.0.0",
+        "building_id": "b1",
+        "building_type": "synthetic",
+        "source_ids": [
+          "src_fixture"
+        ],
+        "geographic_group_id": null,
+        "footprint_reference": null,
+        "verification_status": "synthetic"
+      }
+    ],
+    "roofs": [
+      {
+        "schema_version": "1.0.0",
+        "roof_id": "r1",
+        "building_ids": [
+          "b1"
+        ],
+        "source_id": "src_fixture",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "roof_type": "pitched_roof",
+        "visibility": "visible",
+        "confidence": 0.9,
+        "annotation_status": "REVIEWED",
+        "review_status": {
+          "status": "reviewed",
+          "author_id": "same",
+          "reviewer_id": "same"
+        },
+        "annotation_event_ids": [
+          "ev1"
+        ],
+        "boundaries": []
+      }
+    ],
+    "facets": [],
+    "elements": [],
+    "uncertainties": [],
+    "events": [
+      {
+        "schema_version": "1.0.0",
+        "event_id": "ev1",
+        "entity_type": "RoofRegion",
+        "entity_id": "r1",
+        "event_type": "status_transition",
+        "actor_id": "same",
+        "author_id": "same",
+        "timestamp_utc": "2026-12-17T12:00:00Z",
+        "protocol_version": "1.0.0",
+        "previous_version_id": null,
+        "new_version_id": "v1",
+        "reason": "test",
+        "from_status": "DRAFT",
+        "to_status": "REVIEWED",
+        "reviewer_id": "same",
+        "adjudicator_id": null,
+        "conflict_id": null,
+        "compared_version_ids": [],
+        "evidence_viewed": {
+          "cadastre": false,
+          "predictions": false,
+          "previous_annotations": false,
+          "external_elevation": false,
+          "field_evidence": false
+        },
+        "model_id": null,
+        "notes": ""
+      }
+    ],
+    "case_description": "same_reviewer",
+    "expected_validation": "valid"
+  }
+}

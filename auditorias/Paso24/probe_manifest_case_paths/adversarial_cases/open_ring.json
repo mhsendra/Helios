@@ -1,0 +1,37 @@
+{
+  "case_id": "open_ring",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "ring_not_closed"
+  ],
+  "expected_warnings": [],
+  "description": "Exterior ring has no repeated closing coordinate.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          1,
+          9
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

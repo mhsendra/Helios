@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/uncertainty_region.schema.json",
+  "title": "UncertaintyRegion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "uncertainty_id",
+    "source_id",
+    "roof_id",
+    "geometry",
+    "reason",
+    "confidence",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "uncertainty_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "source_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "roof_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "geometry": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/geometry"
+    },
+    "reason": {
+      "enum": [
+        "occlusion",
+        "shadow",
+        "low_resolution",
+        "boundary_ambiguous",
+        "construction_ambiguous",
+        "image_artifact",
+        "insufficient_evidence",
+        "other"
+      ]
+    },
+    "confidence": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/confidence"
+    },
+    "review_status": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/review_status"
+    }
+  }
+}

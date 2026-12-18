@@ -1,0 +1,65 @@
+{
+  "case_id": "valid_multipolygon",
+  "expected_validation": "valid",
+  "expected_codes": [],
+  "expected_warnings": [],
+  "description": "Disconnected components with no overlap.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            8,
+            8
+          ],
+          [
+            12,
+            8
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            8,
+            12
+          ],
+          [
+            8,
+            8
+          ]
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

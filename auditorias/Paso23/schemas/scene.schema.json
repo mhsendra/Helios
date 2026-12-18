@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/scene.schema.json",
+  "title": "Scene",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scene_id",
+    "source_id",
+    "scene_status",
+    "inspection",
+    "buildings",
+    "roofs",
+    "facets",
+    "elements",
+    "uncertainties",
+    "events",
+    "case_description",
+    "expected_validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "scene_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "source_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "scene_status": {
+      "enum": [
+        "TARGET_PRESENT",
+        "NO_TARGET_VISIBLE",
+        "BUILDINGS_NO_ROOF_VISIBLE",
+        "UNUSABLE_IMAGE",
+        "PARTIALLY_ANNOTATED"
+      ]
+    },
+    "inspection": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/inspection"
+    },
+    "buildings": {
+      "type": "array",
+      "items": {
+        "$ref": "building.schema.json"
+      },
+      "minItems": 0
+    },
+    "roofs": {
+      "type": "array",
+      "items": {
+        "$ref": "roof_region.schema.json"
+      },
+      "minItems": 0
+    },
+    "facets": {
+      "type": "array",
+      "items": {
+        "$ref": "roof_facet.schema.json"
+      },
+      "minItems": 0
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "roof_element.schema.json"
+      },
+      "minItems": 0
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "$ref": "uncertainty_region.schema.json"
+      },
+      "minItems": 0
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "annotation_event.schema.json"
+      },
+      "minItems": 0
+    },
+    "case_description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_validation": {
+      "enum": [
+        "valid",
+        "invalid"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "scene_status": {
+            "enum": [
+              "NO_TARGET_VISIBLE",
+              "BUILDINGS_NO_ROOF_VISIBLE"
+            ]
+          }
+        },
+        "required": [
+          "scene_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "inspection": {
+            "properties": {
+              "inspected": {
+                "const": true
+              },
+              "inspector_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "inspected",
+              "inspector_id"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scene_status": {
+            "const": "NO_TARGET_VISIBLE"
+          }
+        },
+        "required": [
+          "scene_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "buildings": {
+            "maxItems": 0
+          },
+          "roofs": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scene_status": {
+            "const": "BUILDINGS_NO_ROOF_VISIBLE"
+          }
+        },
+        "required": [
+          "scene_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "buildings": {
+            "minItems": 1
+          },
+          "roofs": {
+            "maxItems": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "scene_status": {
+            "const": "TARGET_PRESENT"
+          }
+        },
+        "required": [
+          "scene_status"
+        ]
+      },
+      "then": {
+        "properties": {
+          "roofs": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ]
+}

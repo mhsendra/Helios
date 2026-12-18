@@ -1,0 +1,41 @@
+{
+  "case_id": "roof_outside_image",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "geometry_outside_image"
+  ],
+  "expected_warnings": [],
+  "description": "Roof extends outside the image domain.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -2,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          -2,
+          10
+        ],
+        [
+          -2,
+          0
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

@@ -1,0 +1,27 @@
+case_id,expected_validation,expected_codes,expected_warnings,description
+contained_hole,valid,,,Valid courtyard hole.
+degenerate_ring,invalid,ring_degenerate,,Ring has fewer than three distinct vertices.
+element_inside,valid,,,Auxiliary element is fully contained by its roof.
+element_partial,valid,,element_partially_outside_roof,Auxiliary element partly protrudes; overlap remains permitted.
+empty_scene_without_status,invalid,required,,No annotations without an explicit scene status.
+facet_boundary_missing,invalid,facet_boundary_missing,,A facet boundary_id is not defined by the parent RoofRegion.
+facet_coverage_gap,invalid,facet_coverage_gap,,Unlabeled roof area has no explicit uncertainty region.
+facet_gap_explicit_uncertainty,valid,,,Uncovered roof area has an explicit uncertainty region.
+facet_overlap,invalid,facet_overlap,,Two candidate facets overlap in positive area.
+facets_shared_boundary,valid,,,Two facets meet exactly on one shared line; no overlap.
+flat_roof_apparent_slope,invalid,flat_roof_has_slope_facet,,A flat roof is incorrectly split into an apparent sloping facet.
+flat_roof_no_facets,valid,,,Flat RoofRegion does not require artificial slope facets.
+hole_outside,invalid,geometry_invalid_topology,,Interior ring is outside the exterior shell.
+missing_building_reference,invalid,building_reference_missing,,Roof references an absent Building.
+missing_image_reference,invalid,source_reference_missing,,Scene refers to an image not present in the source catalog.
+negative_scene_valid,valid,,,Inspected scene with no buildings or target roof.
+non_finite_coordinate,invalid,coordinate_invalid,,JSON representation uses a string token rather than a numeric coordinate; direct NaN/Inf are also tested.
+open_ring,invalid,ring_not_closed,,Exterior ring has no repeated closing coordinate.
+overlapping_multipolygon,invalid,geometry_invalid_topology,,MultiPolygon components overlap in area.
+roof_outside_image,invalid,geometry_outside_image,,Roof extends outside the image domain.
+roof_region_overlap,invalid,roof_region_overlap,,Two distinct RoofRegion polygons overlap in positive area; represent a shared roof as one N:M region instead.
+same_author_reviewer,invalid,reviewer_invalid,,Author and reviewer are the same person.
+self_intersection,invalid,geometry_invalid_topology,,Bow-tie exterior ring.
+shared_boundary_not_coincident,invalid,shared_boundary_not_coincident,,Declared shared line does not lie on both referenced facet boundaries.
+state_history_inconsistent,invalid,state_history_inconsistent,,Current annotation state differs from the last immutable event.
+valid_multipolygon,valid,,,Disconnected components with no overlap.

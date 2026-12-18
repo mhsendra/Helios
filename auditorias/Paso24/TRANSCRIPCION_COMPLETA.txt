@@ -1,0 +1,100 @@
+﻿**********************
+Inicio de la transcripciÃ³n de Windows PowerShell
+Hora de inicio: 20261217163255
+[IDENTIDAD LOCAL REDACTADA]
+[EQUIPO LOCAL REDACTADO]
+Nombre de la configuraciÃ³n: 
+MÃ¡quina: <EQUIPO_LOCAL> (Microsoft Windows NT 10.0.26300.0)
+[DETALLES DEL HOST DE EJECUCION REDACTADOS]
+[COMANDO LOCAL REDACTADO; RESULTADOS POSTERIORES CONSERVADOS]
+$builder=Join-Path $d 'build_manifest.js'; @'
+const fs=require('fs'),path=require('path'),crypto=require('crypto');
+const root=__dirname,manifest=path.join(root,'MANIFIESTO_SHA256.csv');
+function walk(d){let a=[];for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())a.push(...walk(p));else a.push(p)}return a}
+const rows=walk(root).filter(p=>path.resolve(p)!==path.resolve(manifest)).map(p=>{const b=fs.readFileSync(p),st=fs.statSync(p);return {path:path.relative(root,p).split(path.sep).join('/'),bytes:b.length,sha256:crypto.createHash('sha256').update(b).digest('hex'),modified_utc:st.mtime.toISOString()}}).sort((a,b)=>a.path.localeCompare(b.path));
+const esc=x=>'"'+String(x).replaceAll('"','""')+'"';let lines=['path,bytes,sha256,modified_utc',...rows.map(r=>[r.path,r.bytes,r.sha256,r.modified_utc].map(esc).join(','))];fs.writeFileSync(manifest,lines.join('\n')+'\n');console.log(JSON.stringify({entries:rows.length,excluded:'MANIFIESTO_SHA256.csv itself'},null,2));
+'@ | Set-Content -LiteralPath $builder -Encoding utf8; node $builder
+Id. de proceso: 16600
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+=== Runtime ===
+
+=== Independent schemas, raster and SHA audit ===
+
+=== 8 independent schema/semantic/geometry tests ===
+python.exe : test_all_ten_schema_files_meta_validate
+(__main__.IndependentAudit.test_all_ten_schema_files_meta_validate) ... ok
+En lÃ­nea: 2 CarÃ¡cter: 800
++ ... tests ==='; & (Join-Path $p23 '.venv\Scripts\python.exe') -B (Join-Pa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_all_ten_sc...alidate) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+test_cross_document_refs_resolve_offline (__main__.IndependentAudit.test_cross_document_refs_resolve_offline) ... ok
+test_event_history_uses_array_order_not_timestamp
+(__main__.IndependentAudit.test_event_history_uses_array_order_not_timestamp) ... ok
+test_formally_valid_scene_can_have_dangling_building_reference
+(__main__.IndependentAudit.test_formally_valid_scene_can_have_dangling_building_reference) ... ok
+test_partial_auxiliary_element_is_warning_only
+(__main__.IndependentAudit.test_partial_auxiliary_element_is_warning_only) ... ok
+test_reference_api_without_catalog_accepts_unknown_source
+(__main__.IndependentAudit.test_reference_api_without_catalog_accepts_unknown_source) ... ok
+test_ring_closure_is_not_enforced_by_schema_but_geometry_layer_rejects
+(__main__.IndependentAudit.test_ring_closure_is_not_enforced_by_schema_but_geometry_layer_rejects) ... ok
+test_shapely_distinguishes_touch_overlap_gap_and_invalid
+(__main__.IndependentAudit.test_shapely_distinguishes_touch_overlap_gap_and_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.294s
+
+OK
+=== 2 cloned dataset probes ===
+python.exe : test_duplicate_source_ids_are_not_reported
+(__main__.DatasetProbes.test_duplicate_source_ids_are_not_reported) ... ok
+En lÃ­nea: 2 CarÃ¡cter: 1008
++ ... robes ==='; & (Join-Path $p23 '.venv\Scripts\python.exe') -B (Join-Pa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_duplicate_...eported) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+test_manifest_case_file_paths_are_not_checked (__main__.DatasetProbes.test_manifest_case_file_paths_are_not_checked)
+... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.570s
+
+OK
+=== 2 independent semantic probes ===
+python.exe : test_adjudication_accepts_same_version_twice
+(__main__.SemanticProbes.test_adjudication_accepts_same_version_twice) ... ok
+En lÃ­nea: 2 CarÃ¡cter: 1235
++ ... robes ==='; & (Join-Path $p23 '.venv\Scripts\python.exe') -B (Join-Pa ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_adjudicati...n_twice) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+test_roof_source_need_not_be_one_of_building_sources
+(__main__.SemanticProbes.test_roof_source_need_not_be_one_of_building_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+=== Git tracked status ===
+
+
+
+git_diff_exit=0
+
+git_diff_cached_exit=0
+**********************
+Fin de la transcripciÃ³n de Windows PowerShell
+Hora de finalizaciÃ³n: 20261217163307
+**********************

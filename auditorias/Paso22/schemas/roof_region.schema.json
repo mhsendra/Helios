@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/roof_region.schema.json",
+  "title": "RoofRegion",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "roof_id",
+    "building_ids",
+    "source_id",
+    "geometry",
+    "roof_type",
+    "visibility",
+    "confidence",
+    "annotation_status",
+    "review_status",
+    "annotation_event_ids"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "roof_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "building_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geometry": {
+      "type": "object",
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "Polygon",
+            "MultiPolygon"
+          ]
+        },
+        "coordinates": {
+          "type": "array",
+          "minItems": 1
+        }
+      }
+    },
+    "roof_type": {
+      "enum": [
+        "pitched_roof",
+        "flat_roof",
+        "mixed_roof",
+        "unknown_roof"
+      ]
+    },
+    "visibility": {
+      "enum": [
+        "visible",
+        "partially_occluded",
+        "not_visible",
+        "uncertain"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "annotation_status": {
+      "enum": [
+        "DRAFT",
+        "PROVISIONAL",
+        "REVIEWED",
+        "ADJUDICATED",
+        "INCOMPLETE",
+        "REJECTED"
+      ]
+    },
+    "review_status": {
+      "type": "object"
+    },
+    "annotation_event_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "boundary_id",
+          "geometry",
+          "boundary_type",
+          "left_entity_id",
+          "right_entity_id",
+          "confidence"
+        ],
+        "properties": {
+          "boundary_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "geometry": {
+            "type": "object",
+            "required": [
+              "type",
+              "coordinates"
+            ],
+            "properties": {
+              "type": {
+                "const": "LineString"
+              },
+              "coordinates": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
+            }
+          },
+          "boundary_type": {
+            "enum": [
+              "ridge",
+              "hip",
+              "valley",
+              "roof_edge",
+              "step",
+              "junction",
+              "unknown_boundary"
+            ]
+          },
+          "left_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "right_entity_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    }
+  }
+}

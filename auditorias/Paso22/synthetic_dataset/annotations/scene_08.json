@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_08",
+  "source_id": "src_08",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_08"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_08",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20,
+              18
+            ],
+            [
+              105,
+              18
+            ],
+            [
+              105,
+              78
+            ],
+            [
+              20,
+              78
+            ],
+            [
+              20,
+              18
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [
+    {
+      "element_id": "el1",
+      "source_id": "src_08",
+      "roof_id": "r1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              50,
+              35
+            ],
+            [
+              65,
+              35
+            ],
+            [
+              65,
+              48
+            ],
+            [
+              50,
+              48
+            ],
+            [
+              50,
+              35
+            ]
+          ]
+        ]
+      },
+      "element_class": "chimney",
+      "confidence": 0.9,
+      "review_status": {},
+      "schema_version": "1.0.0"
+    }
+  ],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "chimney",
+  "expected_validation": "valid"
+}

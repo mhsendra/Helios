@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "summary": {
+    "scenes": 20,
+    "sources": 20,
+    "buildings": 21,
+    "roofs": 20,
+    "facets": 0,
+    "elements": 3,
+    "uncertainties": 2,
+    "events": 20
+  },
+  "schema_definition_errors": [],
+  "document_schema_errors": [],
+  "schema_errors": [],
+  "semantic_errors": [],
+  "geometry_errors": [],
+  "integrity_errors": [],
+  "errors": [],
+  "warnings": []
+}

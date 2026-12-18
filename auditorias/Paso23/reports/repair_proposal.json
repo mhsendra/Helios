@@ -1,0 +1,79 @@
+{
+  "method": "shapely.make_valid",
+  "original": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          9,
+          1
+        ],
+        [
+          1,
+          9
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    ]
+  },
+  "proposal": {
+    "type": "MultiPolygon",
+    "coordinates": [
+      [
+        [
+          [
+            1.0,
+            9.0
+          ],
+          [
+            5.0,
+            5.0
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          [
+            1.0,
+            9.0
+          ]
+        ]
+      ],
+      [
+        [
+          [
+            9.0,
+            1.0
+          ],
+          [
+            5.0,
+            5.0
+          ],
+          [
+            9.0,
+            9.0
+          ],
+          [
+            9.0,
+            1.0
+          ]
+        ]
+      ]
+    ]
+  },
+  "changed": true,
+  "original_valid": false,
+  "proposal_valid": true,
+  "diagnostic": null
+}

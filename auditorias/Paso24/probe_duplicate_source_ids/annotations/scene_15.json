@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_15",
+  "source_id": "src_15",
+  "scene_status": "NO_TARGET_VISIBLE",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [],
+  "roofs": [],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "no_target",
+  "expected_validation": "valid"
+}

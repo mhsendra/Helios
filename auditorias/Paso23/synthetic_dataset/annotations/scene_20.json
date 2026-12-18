@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_20",
+  "source_id": "src_20",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_20"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b2",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_20"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_20",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10,
+              22
+            ],
+            [
+              60,
+              22
+            ],
+            [
+              60,
+              72
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              10,
+              22
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [
+        "ev_r1"
+      ],
+      "boundaries": [
+        {
+          "boundary_id": "shared_1",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                60,
+                22
+              ],
+              [
+                60,
+                72
+              ]
+            ]
+          },
+          "boundary_type": "roof_edge",
+          "left_entity_id": "r1",
+          "right_entity_id": "r2",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r2",
+      "building_ids": [
+        "b2"
+      ],
+      "source_id": "src_20",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              60,
+              22
+            ],
+            [
+              118,
+              22
+            ],
+            [
+              118,
+              72
+            ],
+            [
+              60,
+              72
+            ],
+            [
+              60,
+              22
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [
+        "ev_r2"
+      ],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "ev_r1",
+      "entity_type": "RoofRegion",
+      "entity_id": "r1",
+      "event_type": "status_transition",
+      "actor_id": "synthetic_generator",
+      "author_id": "synthetic_generator",
+      "timestamp_utc": "2026-12-17T14:34:49Z",
+      "protocol_version": "1.0.0",
+      "previous_version_id": null,
+      "new_version_id": "r1.v1",
+      "reason": "Paso 22 synthetic fixture state recorded during Paso 23 hardening",
+      "from_status": "DRAFT",
+      "to_status": "PROVISIONAL",
+      "reviewer_id": null,
+      "adjudicator_id": null,
+      "conflict_id": null,
+      "compared_version_ids": [],
+      "evidence_viewed": {
+        "cadastre": false,
+        "predictions": false,
+        "previous_annotations": false,
+        "external_elevation": false,
+        "field_evidence": false
+      },
+      "model_id": null,
+      "notes": "Synthetic provenance only"
+    },
+    {
+      "schema_version": "1.0.0",
+      "event_id": "ev_r2",
+      "entity_type": "RoofRegion",
+      "entity_id": "r2",
+      "event_type": "status_transition",
+      "actor_id": "synthetic_generator",
+      "author_id": "synthetic_generator",
+      "timestamp_utc": "2026-12-17T14:34:49Z",
+      "protocol_version": "1.0.0",
+      "previous_version_id": null,
+      "new_version_id": "r2.v1",
+      "reason": "Paso 22 synthetic fixture state recorded during Paso 23 hardening",
+      "from_status": "DRAFT",
+      "to_status": "PROVISIONAL",
+      "reviewer_id": null,
+      "adjudicator_id": null,
+      "conflict_id": null,
+      "compared_version_ids": [],
+      "evidence_viewed": {
+        "cadastre": false,
+        "predictions": false,
+        "previous_annotations": false,
+        "external_elevation": false,
+        "field_evidence": false
+      },
+      "model_id": null,
+      "notes": "Synthetic provenance only"
+    }
+  ],
+  "case_description": "shared_boundary",
+  "expected_validation": "valid"
+}

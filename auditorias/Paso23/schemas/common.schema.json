@@ -1,0 +1,277 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/common.schema.json",
+  "title": "Helios shared contract definitions",
+  "type": "object",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
+    },
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "coordinate": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "ring": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/coordinate"
+      },
+      "minItems": 4
+    },
+    "polygon_coordinates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ring"
+      },
+      "minItems": 1
+    },
+    "multipolygon_coordinates": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/polygon_coordinates"
+      },
+      "minItems": 1
+    },
+    "polygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "Polygon"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/polygon_coordinates"
+        }
+      }
+    },
+    "multipolygon": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "MultiPolygon"
+        },
+        "coordinates": {
+          "$ref": "#/$defs/multipolygon_coordinates"
+        }
+      }
+    },
+    "geometry": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/polygon"
+        },
+        {
+          "$ref": "#/$defs/multipolygon"
+        }
+      ]
+    },
+    "line_string": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "coordinates"
+      ],
+      "properties": {
+        "type": {
+          "const": "LineString"
+        },
+        "coordinates": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/coordinate"
+          },
+          "minItems": 2
+        }
+      }
+    },
+    "boundary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "boundary_id",
+        "geometry",
+        "boundary_type",
+        "left_entity_id",
+        "right_entity_id",
+        "confidence"
+      ],
+      "properties": {
+        "boundary_id": {
+          "$ref": "#/$defs/id"
+        },
+        "geometry": {
+          "$ref": "#/$defs/line_string"
+        },
+        "boundary_type": {
+          "enum": [
+            "ridge",
+            "hip",
+            "valley",
+            "roof_edge",
+            "step",
+            "junction",
+            "unknown_boundary"
+          ]
+        },
+        "left_entity_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "right_entity_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "confidence": {
+          "$ref": "#/$defs/confidence"
+        }
+      }
+    },
+    "review_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "not_reviewed",
+            "reviewed",
+            "adjudicated",
+            "rejected"
+          ]
+        },
+        "author_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reviewer_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conflict_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "adjudicator_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "inspected"
+      ],
+      "properties": {
+        "inspected": {
+          "type": "boolean"
+        },
+        "inspector_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "evidence_note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "manifest_case": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scene_id": {
+          "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+        },
+        "source_id": {
+          "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+        },
+        "annotation_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "image_file": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_validation": {
+          "enum": [
+            "valid",
+            "invalid"
+          ]
+        }
+      },
+      "required": [
+        "scene_id",
+        "source_id",
+        "annotation_file",
+        "image_file",
+        "description",
+        "expected_validation"
+      ]
+    }
+  }
+}

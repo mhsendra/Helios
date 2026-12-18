@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/building.schema.json",
+  "title": "Building",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "building_id",
+    "building_type",
+    "source_ids",
+    "geographic_group_id",
+    "footprint_reference",
+    "verification_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "building_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "building_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "geographic_group_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "footprint_reference": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "verification_status": {
+      "enum": [
+        "synthetic",
+        "unverified",
+        "verified",
+        "unknown"
+      ]
+    }
+  }
+}

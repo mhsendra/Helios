@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_19",
+  "source_id": "src_19",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_19"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_19",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              18,
+              16
+            ],
+            [
+              110,
+              16
+            ],
+            [
+              110,
+              80
+            ],
+            [
+              18,
+              80
+            ],
+            [
+              18,
+              16
+            ]
+          ],
+          [
+            [
+              44,
+              38
+            ],
+            [
+              44,
+              58
+            ],
+            [
+              80,
+              58
+            ],
+            [
+              80,
+              38
+            ],
+            [
+              44,
+              38
+            ]
+          ]
+        ]
+      },
+      "roof_type": "flat_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "hole",
+  "expected_validation": "valid"
+}

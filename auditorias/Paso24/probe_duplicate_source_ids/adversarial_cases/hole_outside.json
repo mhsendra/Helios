@@ -1,0 +1,63 @@
+{
+  "case_id": "hole_outside",
+  "expected_validation": "invalid",
+  "expected_codes": [
+    "geometry_invalid_topology"
+  ],
+  "expected_warnings": [],
+  "description": "Interior ring is outside the exterior shell.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          0,
+          10
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          12,
+          12
+        ],
+        [
+          12,
+          14
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          14,
+          12
+        ],
+        [
+          12,
+          12
+        ]
+      ]
+    ]
+  },
+  "scene": null
+}

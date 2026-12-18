@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/roof_facet.schema.json",
+  "title": "RoofFacet",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "facet_id",
+    "roof_id",
+    "geometry",
+    "visual_class",
+    "boundary_ids",
+    "confidence",
+    "visibility",
+    "review_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "facet_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "roof_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "geometry": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/geometry"
+    },
+    "visual_class": {
+      "enum": [
+        "apparent_slope",
+        "flat_surface",
+        "uncertain_surface"
+      ]
+    },
+    "boundary_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+      },
+      "minItems": 0
+    },
+    "confidence": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/confidence"
+    },
+    "visibility": {
+      "enum": [
+        "visible",
+        "partially_occluded",
+        "not_visible",
+        "uncertain"
+      ]
+    },
+    "review_status": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/review_status"
+    }
+  }
+}

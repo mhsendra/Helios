@@ -1,0 +1,167 @@
+{
+  "case_id": "facet_gap_explicit_uncertainty",
+  "expected_validation": "valid",
+  "expected_codes": [],
+  "expected_warnings": [],
+  "description": "Uncovered roof area has an explicit uncertainty region.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "facet_gap_uncertain",
+    "source_id": "src_fixture",
+    "scene_status": "TARGET_PRESENT",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [
+      {
+        "schema_version": "1.0.0",
+        "building_id": "b1",
+        "building_type": "synthetic",
+        "source_ids": [
+          "src_fixture"
+        ],
+        "geographic_group_id": null,
+        "footprint_reference": null,
+        "verification_status": "synthetic"
+      }
+    ],
+    "roofs": [
+      {
+        "schema_version": "1.0.0",
+        "roof_id": "r1",
+        "building_ids": [
+          "b1"
+        ],
+        "source_id": "src_fixture",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "roof_type": "pitched_roof",
+        "visibility": "visible",
+        "confidence": 0.9,
+        "annotation_status": "DRAFT",
+        "review_status": {
+          "status": "not_reviewed"
+        },
+        "annotation_event_ids": [],
+        "boundaries": []
+      }
+    ],
+    "facets": [
+      {
+        "schema_version": "1.0.0",
+        "facet_id": "f1",
+        "roof_id": "r1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                4,
+                0
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "visual_class": "apparent_slope",
+        "boundary_ids": [],
+        "confidence": 0.9,
+        "visibility": "visible",
+        "review_status": {
+          "status": "not_reviewed"
+        }
+      }
+    ],
+    "elements": [],
+    "uncertainties": [
+      {
+        "schema_version": "1.0.0",
+        "uncertainty_id": "u1",
+        "source_id": "src_fixture",
+        "roof_id": "r1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                4,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                4,
+                10
+              ],
+              [
+                4,
+                0
+              ]
+            ]
+          ]
+        },
+        "reason": "insufficient_evidence",
+        "confidence": 0.5,
+        "review_status": {
+          "status": "not_reviewed"
+        }
+      }
+    ],
+    "events": [],
+    "case_description": "facet_gap_uncertain",
+    "expected_validation": "valid"
+  }
+}

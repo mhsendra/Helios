@@ -1,0 +1,192 @@
+{
+  "case_id": "facets_shared_boundary",
+  "expected_validation": "valid",
+  "expected_codes": [],
+  "expected_warnings": [],
+  "description": "Two facets meet exactly on one shared line; no overlap.",
+  "image_size": [
+    32,
+    32
+  ],
+  "geometry": null,
+  "scene": {
+    "schema_version": "1.0.0",
+    "scene_id": "facets_shared_boundary",
+    "source_id": "src_fixture",
+    "scene_status": "TARGET_PRESENT",
+    "inspection": {
+      "inspected": true,
+      "inspector_id": "fixture_author",
+      "evidence_note": "synthetic test fixture"
+    },
+    "buildings": [
+      {
+        "schema_version": "1.0.0",
+        "building_id": "b1",
+        "building_type": "synthetic",
+        "source_ids": [
+          "src_fixture"
+        ],
+        "geographic_group_id": null,
+        "footprint_reference": null,
+        "verification_status": "synthetic"
+      }
+    ],
+    "roofs": [
+      {
+        "schema_version": "1.0.0",
+        "roof_id": "r1",
+        "building_ids": [
+          "b1"
+        ],
+        "source_id": "src_fixture",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "roof_type": "pitched_roof",
+        "visibility": "visible",
+        "confidence": 0.9,
+        "annotation_status": "DRAFT",
+        "review_status": {
+          "status": "not_reviewed"
+        },
+        "annotation_event_ids": [],
+        "boundaries": [
+          {
+            "boundary_id": "shared",
+            "geometry": {
+              "type": "LineString",
+              "coordinates": [
+                [
+                  5,
+                  0
+                ],
+                [
+                  5,
+                  10
+                ]
+              ]
+            },
+            "boundary_type": "ridge",
+            "left_entity_id": "f1",
+            "right_entity_id": "f2",
+            "confidence": 0.9
+          }
+        ]
+      }
+    ],
+    "facets": [
+      {
+        "schema_version": "1.0.0",
+        "facet_id": "f1",
+        "roof_id": "r1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                0,
+                0
+              ],
+              [
+                5,
+                0
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                0,
+                10
+              ],
+              [
+                0,
+                0
+              ]
+            ]
+          ]
+        },
+        "visual_class": "apparent_slope",
+        "boundary_ids": [
+          "shared"
+        ],
+        "confidence": 0.9,
+        "visibility": "visible",
+        "review_status": {
+          "status": "not_reviewed"
+        }
+      },
+      {
+        "schema_version": "1.0.0",
+        "facet_id": "f2",
+        "roof_id": "r1",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [
+            [
+              [
+                5,
+                0
+              ],
+              [
+                10,
+                0
+              ],
+              [
+                10,
+                10
+              ],
+              [
+                5,
+                10
+              ],
+              [
+                5,
+                0
+              ]
+            ]
+          ]
+        },
+        "visual_class": "apparent_slope",
+        "boundary_ids": [
+          "shared"
+        ],
+        "confidence": 0.9,
+        "visibility": "visible",
+        "review_status": {
+          "status": "not_reviewed"
+        }
+      }
+    ],
+    "elements": [],
+    "uncertainties": [],
+    "events": [],
+    "case_description": "facets_shared_boundary",
+    "expected_validation": "valid"
+  }
+}

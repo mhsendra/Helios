@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_09",
+  "source_id": "src_09",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_09"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_09",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20,
+              18
+            ],
+            [
+              105,
+              18
+            ],
+            [
+              105,
+              78
+            ],
+            [
+              20,
+              78
+            ],
+            [
+              20,
+              18
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [
+        "ev_r1"
+      ],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [
+    {
+      "element_id": "el1",
+      "source_id": "src_09",
+      "roof_id": "r1",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              50,
+              35
+            ],
+            [
+              65,
+              35
+            ],
+            [
+              65,
+              48
+            ],
+            [
+              50,
+              48
+            ],
+            [
+              50,
+              35
+            ]
+          ]
+        ]
+      },
+      "element_class": "skylight",
+      "confidence": 0.9,
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "schema_version": "1.0.0"
+    }
+  ],
+  "uncertainties": [],
+  "events": [
+    {
+      "schema_version": "1.0.0",
+      "event_id": "ev_r1",
+      "entity_type": "RoofRegion",
+      "entity_id": "r1",
+      "event_type": "status_transition",
+      "actor_id": "synthetic_generator",
+      "author_id": "synthetic_generator",
+      "timestamp_utc": "2026-12-17T14:34:49Z",
+      "protocol_version": "1.0.0",
+      "previous_version_id": null,
+      "new_version_id": "r1.v1",
+      "reason": "Paso 22 synthetic fixture state recorded during Paso 23 hardening",
+      "from_status": "DRAFT",
+      "to_status": "PROVISIONAL",
+      "reviewer_id": null,
+      "adjudicator_id": null,
+      "conflict_id": null,
+      "compared_version_ids": [],
+      "evidence_viewed": {
+        "cadastre": false,
+        "predictions": false,
+        "previous_annotations": false,
+        "external_elevation": false,
+        "field_evidence": false
+      },
+      "model_id": null,
+      "notes": "Synthetic provenance only"
+    }
+  ],
+  "case_description": "skylight",
+  "expected_validation": "valid"
+}

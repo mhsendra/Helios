@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "scene_id": "scene_20",
+  "source_id": "src_20",
+  "scene_status": "TARGET_PRESENT",
+  "inspection": {
+    "inspector_id": "synthetic_generator",
+    "inspected": true
+  },
+  "buildings": [
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b1",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_20"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    },
+    {
+      "schema_version": "1.0.0",
+      "building_id": "b2",
+      "building_type": "synthetic",
+      "source_ids": [
+        "src_20"
+      ],
+      "geographic_group_id": null,
+      "footprint_reference": null,
+      "verification_status": "synthetic"
+    }
+  ],
+  "roofs": [
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r1",
+      "building_ids": [
+        "b1"
+      ],
+      "source_id": "src_20",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10,
+              22
+            ],
+            [
+              60,
+              22
+            ],
+            [
+              60,
+              72
+            ],
+            [
+              10,
+              72
+            ],
+            [
+              10,
+              22
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [],
+      "boundaries": [
+        {
+          "boundary_id": "shared_1",
+          "geometry": {
+            "type": "LineString",
+            "coordinates": [
+              [
+                60,
+                22
+              ],
+              [
+                60,
+                72
+              ]
+            ]
+          },
+          "boundary_type": "roof_edge",
+          "left_entity_id": "r1",
+          "right_entity_id": "r2",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "schema_version": "1.0.0",
+      "roof_id": "r2",
+      "building_ids": [
+        "b2"
+      ],
+      "source_id": "src_20",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              60,
+              22
+            ],
+            [
+              118,
+              22
+            ],
+            [
+              118,
+              72
+            ],
+            [
+              60,
+              72
+            ],
+            [
+              60,
+              22
+            ]
+          ]
+        ]
+      },
+      "roof_type": "pitched_roof",
+      "visibility": "visible",
+      "confidence": 0.95,
+      "annotation_status": "PROVISIONAL",
+      "review_status": {
+        "status": "not_reviewed"
+      },
+      "annotation_event_ids": [],
+      "boundaries": []
+    }
+  ],
+  "facets": [],
+  "elements": [],
+  "uncertainties": [],
+  "events": [],
+  "case_description": "shared_boundary",
+  "expected_validation": "valid"
+}

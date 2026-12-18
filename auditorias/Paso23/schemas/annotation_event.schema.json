@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/schemas/annotation_event.schema.json",
+  "title": "AnnotationEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "entity_type",
+    "entity_id",
+    "event_type",
+    "actor_id",
+    "author_id",
+    "timestamp_utc",
+    "protocol_version",
+    "previous_version_id",
+    "new_version_id",
+    "reason",
+    "evidence_viewed",
+    "model_id",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/schema_version"
+    },
+    "event_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "entity_type": {
+      "enum": [
+        "Building",
+        "RoofRegion",
+        "RoofFacet",
+        "RoofElement",
+        "UncertaintyRegion",
+        "Scene"
+      ]
+    },
+    "entity_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "event_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "author_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "protocol_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "previous_version_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "new_version_id": {
+      "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "from_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "to_status": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "reviewer_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "adjudicator_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "conflict_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "compared_version_ids": {
+      "type": "array",
+      "items": {
+        "$ref": "https://helios.invalid/schemas/common.schema.json#/$defs/id"
+      },
+      "minItems": 0
+    },
+    "evidence_viewed": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cadastre": {
+          "type": "boolean"
+        },
+        "predictions": {
+          "type": "boolean"
+        },
+        "previous_annotations": {
+          "type": "boolean"
+        },
+        "external_elevation": {
+          "type": "boolean"
+        },
+        "field_evidence": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "model_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

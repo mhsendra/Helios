@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://helios.invalid/scene.schema.json",
+  "title": "Scene",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "scene_id",
+    "source_id",
+    "scene_status",
+    "inspection",
+    "buildings",
+    "roofs",
+    "facets",
+    "elements",
+    "uncertainties",
+    "events",
+    "case_description",
+    "expected_validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "scene_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scene_status": {
+      "enum": [
+        "TARGET_PRESENT",
+        "NO_TARGET_VISIBLE",
+        "BUILDINGS_NO_ROOF_VISIBLE",
+        "UNUSABLE_IMAGE",
+        "PARTIALLY_ANNOTATED"
+      ]
+    },
+    "inspection": {
+      "type": "object"
+    },
+    "buildings": {
+      "type": "array"
+    },
+    "roofs": {
+      "type": "array"
+    },
+    "facets": {
+      "type": "array"
+    },
+    "elements": {
+      "type": "array"
+    },
+    "uncertainties": {
+      "type": "array"
+    },
+    "events": {
+      "type": "array"
+    },
+    "case_description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "expected_validation": {
+      "enum": [
+        "valid",
+        "invalid"
+      ]
+    }
+  }
+}
