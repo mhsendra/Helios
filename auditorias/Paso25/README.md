@@ -35,11 +35,17 @@ Desde esta carpeta, la configuración pytest añade Paso25 al import path. Ejecu
 .venv\Scripts\python.exe -m pytest -v ..\Paso23\tests
 ```
 
-Para ejecutar ambas suites:
+La carpeta `tests/step23_compat` contiene una copia de la batería de compatibilidad Paso23, adaptada para ejecutar contra el paquete Paso25 y leer fixtures/dataset de Paso23. Ejecutar `tests` ejecuta las regresiones Paso25 y esa batería de compatibilidad.
+
+## Auditoría independiente de rasterización y esquemas
+
+Desde esta carpeta:
 
 ```powershell
-.venv\Scripts\python.exe -m pytest -v tests ..\Paso23\tests
+node .\audit_independent.js
 ```
+
+El script compara las 20 máscaras sintéticas píxel a píxel, valida los 10 esquemas y escribe su informe temporal fuera del repositorio.
 
 ## Validación de esquemas y dataset
 
@@ -50,4 +56,4 @@ Para ejecutar ambas suites:
 
 ## Estado
 
-La implementación todavía requiere ejecución local de las suites, revisión de resultados, verificación de los seis defectos y manifiesto SHA-256 antes de declararse completa. Los commits remotos de esta carpeta son trabajo en curso, no certificación de corrección.
+La implementación está en fase de validación. Los commits remotos representan cambios en curso, no certificación de corrección. Requiere ejecución local de las suites Python y Node, revisión de resultados, verificación de los seis defectos y manifiesto SHA-256 antes de declararse completa. Los commits remotos de esta carpeta son trabajo en curso, no certificación de corrección.
